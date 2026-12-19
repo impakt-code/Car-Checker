@@ -18,7 +18,7 @@ x-app: &app
 services:
   caddy:
     <<: *app
-    image: ${REGISTRY:-ghcr.io/matthill8286}/carcheck-caddy:${IMAGE_TAG:-latest}
+    image: ${REGISTRY:-ghcr.io/impakt-code}/carcheck-caddy:${IMAGE_TAG:-latest}
     expose: ['8080']
     environment:
       CARCHECK_AUTH_USER: ${CARCHECK_AUTH_USER:?Set CARCHECK_AUTH_USER}
@@ -30,7 +30,7 @@ services:
 
   api:
     <<: *app
-    image: ${REGISTRY:-ghcr.io/matthill8286}/carcheck-api:${IMAGE_TAG:-latest}
+    image: ${REGISTRY:-ghcr.io/impakt-code}/carcheck-api:${IMAGE_TAG:-latest}
     env_file: [.env]
     environment:
       HOST: 0.0.0.0
@@ -44,7 +44,7 @@ services:
 
   web:
     <<: *app
-    image: ${REGISTRY:-ghcr.io/matthill8286}/carcheck-web:${IMAGE_TAG:-latest}
+    image: ${REGISTRY:-ghcr.io/impakt-code}/carcheck-web:${IMAGE_TAG:-latest}
     expose: ['3000']
     depends_on:
       api: { condition: service_healthy }
